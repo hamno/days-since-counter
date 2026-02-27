@@ -1,98 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Days Since November 8, 2025</title>
+    <title>Zile de când ne-am văzut</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
         .container {
-            text-align: center;
             background: rgba(255, 255, 255, 0.95);
-            padding: 3rem;
             border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-            width: 90%;
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
         }
-        h1 {
-            font-size: 1.5rem;
-            color: #4a5568;
-            margin-bottom: 2rem;
+        h1 { color: #333; font-size: 24px; margin-bottom: 20px; font-weight: 600; }
+        .counter { font-size: 110px; font-weight: 700; color: #667eea; line-height: 1; margin-bottom: 10px; }
+        .label { font-size: 26px; color: #666; font-weight: 400; }
+        .date-note { margin-top: 20px; font-size: 14px; color: #888; }
+        .actions { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+        .reset-btn {
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.35);
         }
-        .counter {
-            font-size: 6rem;
-            font-weight: bold;
-            color: #667eea;
-            margin: 1rem 0;
+        .reset-btn:active { transform: translateY(1px); }
+        .status { font-size: 14px; color: #444; }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 14px;
+            opacity: 0.9;
+            top: -20px;
+            animation: fall 2.5s ease-in forwards;
         }
-        .unit {
-            font-size: 2rem;
-            color: #718096;
-        }
-        .date {
-            font-size: 1.1rem;
-            color: #a0aec0;
-            margin-top: 2rem;
-        }
-        @media (max-width: 600px) {
-            .counter {
-                font-size: 4rem;
-            }
-            .unit {
-                font-size: 1.5rem;
+        @keyframes fall {
+            to {
+                transform: translateY(620px) rotate(360deg);
+                opacity: 0;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Days Since November 8, 2025</h1>
-        <div class="counter" id="counter">0</div>
-        <div class="unit">days</div>
-        <div class="date" id="currentDate"></div>
+    <div class="container" id="container">
+        <h1>Zile de când ne-am văzut</h1>
+        <div class="counter" id="daysCounter">0</div>
+        <div class="label">zile</div>
+        <div class="date-note">Numărăm din 8 noiembrie 2025</div>
+        <div class="actions">
+            <div class="status">Azi ne-am văzut</div>
+            <button class="reset-btn" id="resetBtn">Azi ne-am văzut</button>
+        </div>
     </div>
-
     <script>
-        const targetDate = new Date('2025-11-08T00:00:00');
-        
+        let startDate = new Date('2025-11-08');
         function updateCounter() {
-            const now = new Date();
-            const diffTime = now - targetDate;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            startDate.setHours(0, 0, 0, 0);
+            const diffTime = today - startDate;
             const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-            
-            const counterElement = document.getElementById('counter');
-            const dateElement = document.getElementById('currentDate');
-            
-            if (diffDays < 0) {
-                counterElement.textContent = Math.abs(diffDays);
-                document.querySelector('.unit').textContent = 'days until';
-            } else {
-                counterElement.textContent = diffDays.toLocaleString();
-            }
-            
-            dateElement.textContent = 'Today: ' + now.toLocaleDateString('en-US', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
+            document.getElementById('daysCounter').textContent = diffDays.toLocaleString('ro-RO');
         }
-
+        function confettiBurst() {
+            const container = document.getElementById('container');
+            const colors = ['#ff6b6b', '#feca57', '#54a0ff', '#5f27cd', '#1dd1a1'];
+            for (let i = 0; i < 80; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + '%';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.animationDelay = (Math.random() * 0.4) + 's';
+                c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+                container.appendChild(c);
+                setTimeout(() => c.remove(), 3000);
+            }
+        }
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            startDate = new Date();
+            updateCounter();
+            confettiBurst();
+            document.getElementById('resetBtn').remove();
+        });
         updateCounter();
-        setInterval(updateCounter, 60000);
     </script>
 </body>
 </html>
