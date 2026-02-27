@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Days Since November 8, 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+        }
+        h1 {
+            font-size: 1.5rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+        .counter {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+        .unit {
+            font-size: 2rem;
+            color: #718096;
+        }
+        .date {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            margin-top: 2rem;
+        }
+        @media (max-width: 600px) {
+            .counter {
+                font-size: 4rem;
+            }
+            .unit {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Days Since November 8, 2025</h1>
+        <div class="counter" id="counter">0</div>
+        <div class="unit">days</div>
+        <div class="date" id="currentDate"></div>
+    </div>
+
+    <script>
+        const targetDate = new Date('2025-11-08T00:00:00');
+        
+        function updateCounter() {
+            const now = new Date();
+            const diffTime = now - targetDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            const counterElement = document.getElementById('counter');
+            const dateElement = document.getElementById('currentDate');
+            
+            if (diffDays < 0) {
+                counterElement.textContent = Math.abs(diffDays);
+                document.querySelector('.unit').textContent = 'days until';
+            } else {
+                counterElement.textContent = diffDays.toLocaleString();
+            }
+            
+            dateElement.textContent = 'Today: ' + now.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 60000);
+    </script>
+</body>
+</html>
